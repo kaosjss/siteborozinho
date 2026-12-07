@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Eventos de Bororó do Oeste</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-prefeitura shadow-sm" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Bororó do Oeste</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Alternar navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="eventos.html">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="organizadores.html">Cadastro de Organizadores</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="badge rounded-pill hero-badge px-3 py-2 mb-3">
+              Prefeitura Municipal de Bororó do Oeste
+            </span>
+            <h1 class="display-5 fw-bold mb-3">
+              Divulgação de Eventos Locais de Bororó do Oeste
+            </h1>
+            <p class="lead mb-4">
+              Acompanhe feiras, shows e atividades culturais da nossa cidade ou cadastre-se como organizador para divulgar novos eventos para toda a comunidade.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="eventos.html" class="btn btn-light btn-lg fw-semibold px-4">
+                Ver Eventos
+              </a>
+              <a href="organizadores.html" class="btn btn-outline-light btn-lg px-4">
+                Cadastrar Organizador
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <h2 class="h3 fw-bold mb-1">Como funciona o portal</h2>
+          <p class="text-secondary mb-0">
+            Um sistema simples e acessível para conectar moradores, visitantes e organizadores locais.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card step-card h-100 p-4">
+              <div class="card-body p-0">
+                <span class="step-number mb-3">1</span>
+                <h3 class="h5 fw-semibold">Consulte os eventos públicos</h3>
+                <p class="text-secondary mb-0">
+                  Qualquer visitante pode acessar a página de eventos e conferir datas, locais e descrições das atividades da cidade.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card step-card h-100 p-4">
+              <div class="card-body p-0">
+                <span class="step-number mb-3">2</span>
+                <h3 class="h5 fw-semibold">Cadastre-se como organizador</h3>
+                <p class="text-secondary mb-0">
+                  Realize seu cadastro informando nome, e-mail e telefone para ficar habilitado a divulgar eventos no portal.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card step-card h-100 p-4">
+              <div class="card-body p-0">
+                <span class="step-number mb-3">3</span>
+                <h3 class="h5 fw-semibold">Publique novos eventos</h3>
+                <p class="text-secondary mb-0">
+                  Após o cadastro, informe título, data, local e uma breve descrição para disponibilizar o evento na agenda pública.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white border-top">
+      <div class="container">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+          <div>
+            <h2 class="h3 fw-bold mb-1">Próximos Eventos</h2>
+            <p class="text-secondary mb-0">
+              Destaques cadastrados na agenda cultural de Bororó do Oeste.
+            </p>
+          </div>
+          <a href="eventos.html" class="btn btn-prefeitura">
+            Ver todos os eventos
+          </a>
+        </div>
+        <div id="proximos-eventos-lista" class="row g-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="fw-semibold text-white mb-1">Prefeitura Municipal de Bororó do Oeste</p>
+          <p class="small mb-0">Portal público de divulgação de feiras, shows e atividades culturais.</p>
+        </div>
+        <nav aria-label="Links do rodapé">
+          <ul class="nav gap-3 small">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+            <li class="nav-item"><a href="organizadores.html">Cadastro de Organizadores</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
