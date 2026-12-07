@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Organizadores | Bororó do Oeste</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-prefeitura shadow-sm" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="index.html">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Bororó do Oeste</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Alternar navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="eventos.html">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="organizadores.html">Cadastro de Organizadores</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+    <section class="page-header">
+      <div class="container">
+        <h1 class="h2 fw-bold mb-1">Cadastro de Organizadores e Eventos</h1>
+        <p class="text-secondary mb-0">
+          Cadastre-se primeiro como organizador para poder publicar novos eventos no portal de Bororó do Oeste.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="card form-card shadow-sm h-100">
+              <div class="card-header">
+                <h2 class="h5 fw-bold mb-1">1. Cadastro de Organizador</h2>
+                <p class="small text-secondary mb-0">
+                  Preencha seus dados para ficar habilitado a divulgar eventos.
+                </p>
+              </div>
+              <div class="card-body p-4">
+                <div id="alerta-organizador" aria-live="polite"></div>
+                <form id="form-organizador" class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label for="org-nome" class="form-label fw-medium">Nome completo</label>
+                    <input
+                      type="text"
+                      id="org-nome"
+                      name="nome"
+                      class="form-control"
+                      placeholder="Ex.: Maria Oliveira"
+                      required
+                    >
+                    <div class="invalid-feedback">
+                      Informe o nome completo do organizador.
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="org-email" class="form-label fw-medium">E-mail</label>
+                    <input
+                      type="email"
+                      id="org-email"
+                      name="email"
+                      class="form-control"
+                      placeholder="Ex.: maria@exemplo.com"
+                      required
+                    >
+                    <div class="invalid-feedback">
+                      Informe um e-mail válido.
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="org-telefone" class="form-label fw-medium">Telefone</label>
+                    <input
+                      type="tel"
+                      id="org-telefone"
+                      name="telefone"
+                      class="form-control"
+                      placeholder="Ex.: (11) 99999-0000"
+                      required
+                    >
+                    <div class="invalid-feedback">
+                      Informe um telefone de contato.
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-prefeitura w-100">
+                    Cadastrar Organizador
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card form-card shadow-sm h-100">
+              <div class="card-header">
+                <h2 class="h5 fw-bold mb-1">2. Cadastrar Novo Evento</h2>
+                <p class="small text-secondary mb-0">
+                  Exclusivo para organizadores já cadastrados. O evento ficará visível publicamente na página Eventos.
+                </p>
+              </div>
+              <div class="card-body p-4">
+                <div id="alerta-evento" aria-live="polite"></div>
+                <form id="form-evento" class="needs-validation" novalidate>
+                  <div class="mb-3">
+                    <label for="evento-organizador" class="form-label fw-medium">Organizador cadastrado</label>
+                    <select id="evento-organizador" name="organizadorId" class="form-select" required>
+                      <option value="">Selecione um organizador cadastrado...</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      Selecione um organizador cadastrado.
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-12 col-md-7">
+                      <label for="evento-titulo" class="form-label fw-medium">Título do evento</label>
+                      <input
+                        type="text"
+                        id="evento-titulo"
+                        name="titulo"
+                        class="form-control"
+                        placeholder="Ex.: Feira Cultural da Primavera"
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Informe o título do evento.
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                      <label for="evento-data" class="form-label fw-medium">Data</label>
+                      <input
+                        type="date"
+                        id="evento-data"
+                        name="data"
+                        class="form-control"
+                        required
+                      >
+                      <div class="invalid-feedback">
+                        Informe a data do evento.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="evento-local" class="form-label fw-medium">Local</label>
+                    <input
+                      type="text"
+                      id="evento-local"
+                      name="local"
+                      class="form-control"
+                      placeholder="Ex.: Praça da Matriz"
+                      required
+                    >
+                    <div class="invalid-feedback">
+                      Informe o local do evento.
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="evento-descricao" class="form-label fw-medium">Breve descrição</label>
+                    <textarea
+                      id="evento-descricao"
+                      name="descricao"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Descreva resumidamente o evento, atrações e público-alvo."
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback">
+                      Escreva uma breve descrição do evento.
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-destaque w-100">
+                    Publicar Evento
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white border-top">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Organizadores Cadastrados</h2>
+            <p class="text-secondary small mb-0">
+              Relação de organizadores habilitados para publicar eventos em Bororó do Oeste.
+            </p>
+          </div>
+          <span class="badge text-bg-secondary rounded-pill fs-6" id="contador-organizadores">0</span>
+        </div>
+        <div id="lista-organizadores" class="row g-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <p class="fw-semibold text-white mb-1">Prefeitura Municipal de Bororó do Oeste</p>
+          <p class="small mb-0">Portal público de divulgação de feiras, shows e atividades culturais.</p>
+        </div>
+        <nav aria-label="Links do rodapé">
+          <ul class="nav gap-3 small">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="eventos.html">Eventos</a></li>
+            <li class="nav-item"><a href="organizadores.html">Cadastro de Organizadores</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
